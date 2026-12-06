@@ -1,0 +1,2555 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="kiln">
+  <title>中学2年生向け『論語』40選 — 縦書きカード＆悩み・テーマ別学習アプリ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: crisp clean white base with quiet Kiln washi stone accents */
+      --background: #ffffff;
+      --surface-container-low: #f7f6f2;
+      --surface-container: #efede7;
+      --surface-container-high: #e4e1d8;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #57534a;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #dcd7cc;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #ffffff;
+      --primary-container: #efede7;
+      --on-primary-container: #1c1b18;
+      --secondary: #3f523c;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #3f523c;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Category theme tokens (all >= 4.5:1 text contrast) */
+      --cat-love-bg: #fdf2f4;
+      --cat-love-border: #e8b4c0;
+      --cat-love-text: #9d2344;
+      --cat-love-accent: #c93b60;
+
+      --cat-friends-bg: #eef7f2;
+      --cat-friends-border: #a7d7bc;
+      --cat-friends-text: #1c5e3c;
+      --cat-friends-accent: #2c7a51;
+
+      --cat-study-bg: #eff4fc;
+      --cat-study-border: #b3c9ee;
+      --cat-study-text: #1d468a;
+      --cat-study-accent: #2d62b8;
+
+      --cat-integrity-bg: #f4f1fb;
+      --cat-integrity-border: #cabbe8;
+      --cat-integrity-text: #502b8c;
+      --cat-integrity-accent: #6c41b5;
+
+      --cat-self-bg: #f6f4ec;
+      --cat-self-border: #d4cba8;
+      --cat-self-text: #5a4814;
+      --cat-self-accent: #7e6720;
+
+      --cat-challenge-bg: #fdf4ed;
+      --cat-challenge-border: #ecc1a1;
+      --cat-challenge-text: #9a3b0e;
+      --cat-challenge-accent: #c7511a;
+
+      /* Star reflection box tokens */
+      --star-bg: #fffcf2;
+      --star-border: #d4b05c;
+      --star-text: #7a4f00;
+
+      /* Fonts */
+      --font-headline: 'Shippori Mincho', 'Noto Sans JP', serif;
+      --font-body: 'Noto Sans JP', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans JP', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.08em;
+
+      /* Shared semantic & focus */
+      --positive: #2d6a4f;
+      --warning: #8a5a00;
+      --focus: #1c1b18;
+
+      /* Type scale (Dashboard / Explorer) */
+      --display-size: clamp(1.625rem, 1.3rem + 1.1vw, 2.25rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Header */
+    .app-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-linen);
+    }
+    .header-main {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .header-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+    }
+    .header-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+    }
+    .header-subtitle {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      max-width: 65ch;
+    }
+    .header-right {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      flex-shrink: 0;
+    }
+    .header-stats {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: var(--space-xs);
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .stat-pill strong {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+    }
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      line-height: 1.2;
+      user-select: none;
+    }
+
+    /* Filter & Search Bar */
+    .controls-panel {
+      display: grid;
+      gap: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .search-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .search-input:focus {
+      border-color: var(--outline);
+    }
+    .clear-search-btn {
+      position: absolute;
+      right: var(--space-xs);
+      min-width: 36px;
+      min-height: 36px;
+      background: transparent;
+      border: none;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded);
+    }
+    .clear-search-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .quick-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      border: var(--rule-linen);
+      background: var(--background);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-primary);
+    }
+    .btn-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Category Filter Pills */
+    .category-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .cat-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: var(--rule-linen);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .cat-btn:hover {
+      background: var(--surface-container);
+    }
+    .cat-count {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      opacity: 0.85;
+    }
+
+    /* Category specific active & badge styling */
+    .cat-love.active, .badge-love {
+      background: var(--cat-love-bg);
+      border-color: var(--cat-love-border);
+      color: var(--cat-love-text);
+    }
+    .cat-friends.active, .badge-friends {
+      background: var(--cat-friends-bg);
+      border-color: var(--cat-friends-border);
+      color: var(--cat-friends-text);
+    }
+    .cat-study.active, .badge-study {
+      background: var(--cat-study-bg);
+      border-color: var(--cat-study-border);
+      color: var(--cat-study-text);
+    }
+    .cat-integrity.active, .badge-integrity {
+      background: var(--cat-integrity-bg);
+      border-color: var(--cat-integrity-border);
+      color: var(--cat-integrity-text);
+    }
+    .cat-self.active, .badge-self {
+      background: var(--cat-self-bg);
+      border-color: var(--cat-self-border);
+      color: var(--cat-self-text);
+    }
+    .cat-challenge.active, .badge-challenge {
+      background: var(--cat-challenge-bg);
+      border-color: var(--cat-challenge-border);
+      color: var(--cat-challenge-text);
+    }
+    .cat-all.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Popular Worry Tags Row */
+    .worry-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .worry-strip-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+    .worry-chip {
+      min-height: 34px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      border: var(--rule-linen);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .worry-chip:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .worry-chip.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Slide Navigation Bar */
+    .slide-nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+    }
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1;
+      min-width: 180px;
+      max-width: 360px;
+    }
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .progress-track {
+      height: 6px;
+      width: 100%;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Main Study Card */
+    .study-card {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-top: 4px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .study-card[data-cat="love"] { border-top-color: var(--cat-love-accent); }
+    .study-card[data-cat="friends"] { border-top-color: var(--cat-friends-accent); }
+    .study-card[data-cat="study"] { border-top-color: var(--cat-study-accent); }
+    .study-card[data-cat="integrity"] { border-top-color: var(--cat-integrity-accent); }
+    .study-card[data-cat="self"] { border-top-color: var(--cat-self-accent); }
+    .study-card[data-cat="challenge"] { border-top-color: var(--cat-challenge-accent); }
+
+    /* 1. Card Top Header */
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-linen);
+    }
+    .card-meta-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .card-meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .chapter-num-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .chapter-source-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .category-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      border: 1px solid transparent;
+    }
+    .new-chapter-badge {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--tertiary);
+      border: 1px solid var(--tertiary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .card-title {
+      margin: var(--space-xs) 0 0 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+    .card-top-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+    .reading-guide {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .card-top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* 2. Main Vertical Sheet (Right to Left 4-Column Layout) */
+    .vertical-sheet {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1.05fr) minmax(0, 1.05fr) minmax(0, 0.85fr);
+      gap: var(--space-md);
+      background: var(--background);
+    }
+    .sheet-col {
+      display: flex;
+      flex-direction: column;
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      background: var(--background);
+      overflow: hidden;
+    }
+    .sheet-col-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border-bottom: var(--rule-linen);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .sheet-col-header .col-order {
+      font-family: var(--font-label);
+      font-weight: 500;
+    }
+    .sheet-col-body {
+      padding: var(--space-md);
+      height: 410px;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      overflow-x: auto;
+      overflow-y: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    /* Column 4 (Right): 原文 */
+    .col-genbun .sheet-col-body {
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      font-weight: 600;
+      line-height: 2;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+    }
+
+    /* Column 3 (Center Right): 書き下し文 with ruby */
+    .col-kakikudashi .sheet-col-body {
+      font-family: var(--font-headline);
+      font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+      font-weight: 500;
+      line-height: 2.25;
+      color: var(--on-surface);
+    }
+    .col-kakikudashi ruby rt {
+      font-family: var(--font-body);
+      font-size: 0.58em;
+      font-weight: 500;
+      color: var(--secondary);
+    }
+
+    /* Column 2 (Center Left): 現代語訳 */
+    .col-yaku .sheet-col-body {
+      font-family: var(--font-body);
+      font-size: 0.975rem;
+      line-height: 1.95;
+      color: var(--on-surface);
+    }
+
+    /* Column 1 (Left): ☆ 現代とのつながり・自問自答の問いかけ (framed) */
+    .col-connection {
+      border: 2px solid var(--star-border);
+      background: var(--star-bg);
+    }
+    .col-connection .sheet-col-header {
+      background: var(--star-bg);
+      border-bottom: 1px solid var(--star-border);
+      color: var(--star-text);
+    }
+    .col-connection .sheet-col-body {
+      font-family: var(--font-body);
+      font-size: 0.925rem;
+      line-height: 1.85;
+      color: var(--on-surface);
+      gap: var(--space-md);
+    }
+    .star-section-heading {
+      font-weight: 700;
+      color: var(--star-text);
+      border-right: 2px solid var(--star-border);
+      padding-right: var(--space-xs);
+    }
+    .star-questions-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .star-questions-list li {
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    /* Horizontal Mode Override */
+    .vertical-sheet.is-horizontal {
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+    }
+    .vertical-sheet.is-horizontal .col-genbun { order: 1; }
+    .vertical-sheet.is-horizontal .col-kakikudashi { order: 2; }
+    .vertical-sheet.is-horizontal .col-yaku { order: 3; }
+    .vertical-sheet.is-horizontal .col-connection { order: 4; }
+    .vertical-sheet.is-horizontal .sheet-col-body {
+      height: auto;
+      writing-mode: horizontal-tb;
+      overflow-x: visible;
+      overflow-y: visible;
+      line-height: 1.8;
+    }
+    .vertical-sheet.is-horizontal .star-section-heading {
+      border-right: none;
+      padding-right: 0;
+      border-left: 3px solid var(--star-border);
+      padding-left: var(--space-sm);
+    }
+
+    /* 3. Card Bottom: Tags, Self-Check, Personal Memo */
+    .card-bottom {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--rule-linen);
+    }
+    .bottom-left-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .tags-box, .self-check-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .section-mini-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .card-tags-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .tag-link-btn {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      border: var(--rule-linen);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .tag-link-btn:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .self-check-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .check-pill {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--rule-linen);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .check-pill:hover {
+      background: var(--surface-container-low);
+    }
+    .check-pill.selected {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-primary);
+    }
+
+    /* Memo Box */
+    .memo-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .memo-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .memo-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    .memo-starters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .starter-btn {
+      min-height: 32px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--rule-linen);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      cursor: pointer;
+    }
+    .starter-btn:hover {
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+    .memo-textarea {
+      width: 100%;
+      min-height: 110px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      resize: vertical;
+    }
+    .memo-textarea:focus {
+      border-color: var(--outline);
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .empty-state h2 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+    }
+    .empty-state p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 50ch;
+    }
+
+    /* All Matching Chapters Index Grid */
+    .index-section {
+      display: grid;
+      gap: var(--space-md);
+      padding-top: var(--space-lg);
+      border-top: var(--rule-linen);
+    }
+    .index-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .index-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+    }
+    .index-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .index-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .index-item:hover {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+    .index-item.current {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+      border-left: 4px solid var(--outline);
+    }
+    .index-item-top {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .index-item-title {
+      font-family: var(--font-headline);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .index-item-badges {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Footer */
+    .app-footer {
+      padding-top: var(--space-lg);
+      border-top: var(--rule-linen);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .vertical-sheet {
+        grid-template-columns: 1fr 1fr;
+      }
+      .col-genbun { order: 2; }
+      .col-kakikudashi { order: 1; }
+      .col-yaku { order: 4; }
+      .col-connection { order: 3; }
+      .card-bottom {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .app-header {
+        flex-direction: column;
+      }
+      .header-right {
+        width: 100%;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .header-stats {
+        align-items: flex-start;
+      }
+      .search-row {
+        grid-template-columns: 1fr;
+      }
+      .vertical-sheet {
+        grid-template-columns: 1fr;
+      }
+      .col-genbun { order: 1; }
+      .col-kakikudashi { order: 2; }
+      .col-yaku { order: 3; }
+      .col-connection { order: 4; }
+      .vertical-sheet .sheet-col-body {
+        height: 270px;
+      }
+      .vertical-sheet.is-horizontal .sheet-col-body {
+        height: auto;
+        writing-mode: horizontal-tb;
+        overflow-x: visible;
+        line-height: 1.8;
+      }
+      .study-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-main">
+        <span class="header-kicker">GRADE 2 CLASSIC WISDOM EXPLORER ・ 40 CHAPTERS</span>
+        <h1 class="header-title">中学2年生向け『論語』40選</h1>
+        <p class="header-subtitle">
+          恋愛・友達関係・勉強・部活の悩みに寄り添う40の章句を、右から左の縦書きカードでじっくり読み解き、自分の問いや気づきを書き残せる学習アプリです。
+        </p>
+      </div>
+      <div class="header-right">
+        <div class="header-stats">
+          <div class="stat-pill">
+            <span>読んだ章句</span>
+            <strong id="stat-read-count">0</strong>
+            <span>/ 40</span>
+          </div>
+          <div class="stat-pill">
+            <span>気づきメモ</span>
+            <strong id="stat-memo-count">0</strong>
+            <span>件</span>
+          </div>
+        </div>
+        <div class="seal-stamp" aria-hidden="true">論語四十選</div>
+      </div>
+    </header>
+
+    <!-- Search & Theme Filters -->
+    <section class="controls-panel" aria-label="検索とテーマフィルター">
+      <div class="search-row">
+        <div class="field-group">
+          <label class="field-label" for="search-input">悩み・キーワード・漢字で探す</label>
+          <div class="search-input-wrap">
+            <input type="text" id="search-input" class="search-input" placeholder="例：片思い、テスト、SNS、部活、仁、和して同ぜず…" oninput="handleSearchInput(this.value)">
+            <button type="button" id="clear-search-btn" class="clear-search-btn" onclick="clearSearch()" aria-label="検索をクリア" hidden>
+              <i data-lucide="x" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+        <div class="quick-actions-row">
+          <button type="button" id="toggle-bookmark-filter" class="btn" onclick="toggleBookmarkFilter()">
+            <i data-lucide="bookmark" aria-hidden="true"></i>
+            <span>気になる印だけ</span>
+          </button>
+          <button type="button" id="toggle-writing-mode" class="btn" onclick="toggleWritingMode()">
+            <i data-lucide="columns-4" aria-hidden="true"></i>
+            <span id="writing-mode-label">横書きに切替</span>
+          </button>
+          <button type="button" class="btn" onclick="exportMemos()">
+            <i data-lucide="download" aria-hidden="true"></i>
+            <span>メモを書き出す</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <span class="field-label">テーマカテゴリでしぼり込む（全6種）</span>
+        <div id="category-bar" class="category-bar" role="group" aria-label="テーマカテゴリ"></div>
+      </div>
+
+      <div class="worry-strip" aria-label="よくある悩みタグ">
+        <span class="worry-strip-label">悩みタグ：</span>
+        <button type="button" class="worry-chip" data-tag="片思い" onclick="toggleTagFilter('片思い')">#片思い</button>
+        <button type="button" class="worry-chip" data-tag="相手への合わせすぎ" onclick="toggleTagFilter('相手への合わせすぎ')">#相手への合わせすぎ</button>
+        <button type="button" class="worry-chip" data-tag="テスト勉強" onclick="toggleTagFilter('テスト勉強')">#テスト勉強</button>
+        <button type="button" class="worry-chip" data-tag="自分磨き" onclick="toggleTagFilter('自分磨き')">#自分磨き</button>
+        <button type="button" class="worry-chip" data-tag="SNS・うわさ" onclick="toggleTagFilter('SNS・うわさ')">#SNS・うわさ</button>
+        <button type="button" class="worry-chip" data-tag="部活・継続" onclick="toggleTagFilter('部活・継続')">#部活・継続</button>
+        <button type="button" class="worry-chip" data-tag="失敗・やり直し" onclick="toggleTagFilter('失敗・やり直し')">#失敗・やり直し</button>
+      </div>
+    </section>
+
+    <!-- Slide Navigation Bar -->
+    <nav class="slide-nav-bar" aria-label="スライド移動">
+      <div class="nav-controls">
+        <button type="button" id="btn-prev" class="btn btn-primary" onclick="prevSlide()">
+          <i data-lucide="chevron-left" aria-hidden="true"></i>
+          <span>前の章句</span>
+        </button>
+        <button type="button" id="btn-next" class="btn btn-primary" onclick="nextSlide()">
+          <span>次の章句</span>
+          <i data-lucide="chevron-right" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="btn" onclick="jumpRandomSlide()" title="ランダムに1つ選ぶ">
+          <i data-lucide="shuffle" aria-hidden="true"></i>
+          <span>おみくじ</span>
+        </button>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-text">
+          <span id="progress-label">表示中：0 / 0</span>
+          <span id="filter-summary">全40章句</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-aria">
+          <div id="progress-fill" class="progress-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Study Card Container -->
+    <main id="card-container" aria-live="polite">
+      <div id="empty-state" class="empty-state" hidden>
+        <h2>条件に合う章句が見つかりませんでした</h2>
+        <p>検索キーワードやテーマカテゴリ、悩みタグの組み合わせをゆるめると、ほかの章句が表示されます。</p>
+        <button type="button" class="btn btn-primary" onclick="clearAllFilters()">すべての条件をリセットする</button>
+      </div>
+
+      <article id="study-card" class="study-card" data-cat="self">
+        <div id="card-top-slot" class="card-top"></div>
+        <div id="vertical-sheet-slot" class="vertical-sheet"></div>
+        <div class="card-bottom">
+          <div id="card-bottom-left-slot" class="bottom-left-col"></div>
+          <div class="memo-box">
+            <div class="memo-header-row">
+              <label class="field-label" for="memo-input">自分の問い・気づきを残すメモ欄</label>
+              <span id="memo-status" class="memo-status">未入力（入力すると自動保存）</span>
+            </div>
+            <div class="memo-starters" aria-label="書き出しヒント">
+              <button type="button" class="starter-btn" onclick="appendMemoStarter('今日の学校や部活で当てはめると、')">＋ 学校や部活で…</button>
+              <button type="button" class="starter-btn" onclick="appendMemoStarter('友達や好きな人と接するとき、')">＋ 友達や好きな人と…</button>
+              <button type="button" class="starter-btn" onclick="appendMemoStarter('明日から意識してみたいことは、')">＋ 明日から意識…</button>
+            </div>
+            <textarea id="memo-input" class="memo-textarea" placeholder="例：自分の思ったことをそのまま言う前に、相手がどう受け取るか一度考えてみたい。" oninput="handleCurrentMemoInput(this.value)"></textarea>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- Scannable Index of Filtered Chapters -->
+    <section class="index-section" aria-label="章句一覧インデックス">
+      <div class="index-header-row">
+        <h2 class="index-title">章句一覧から選ぶ（<span id="index-count">40</span>件）</h2>
+        <button type="button" id="reset-progress-btn" class="btn" onclick="resetProgress(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          <span>学習記録をリセット</span>
+        </button>
+      </div>
+      <div id="index-grid" class="index-grid"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <span>出典：中学2年生向け『論語』学習資料（定番5章句を恋愛・人間関係5章句へ差し替え構成）／ 縦書き対応</span>
+      <span>キーボードの ← → キーでもスライドを切り替えられます</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const CATEGORIES = {
+      all:       { key: 'all',       icon: '📚', label: 'すべて' },
+      love:      { key: 'love',      icon: '💕', label: '恋愛・好きな人' },
+      friends:   { key: 'friends',   icon: '🤝', label: '友達・人間関係' },
+      study:     { key: 'study',     icon: '📖', label: '勉強・学び' },
+      integrity: { key: 'integrity', icon: '💬', label: '誠実さ・言動' },
+      self:      { key: 'self',      icon: '🌱', label: '自己省察・生き方' },
+      challenge: { key: 'challenge', icon: '🔥', label: '挑戦・部活' }
+    };
+
+    const CHAPTERS = [
+      {
+        id: 1,
+        numStr: `01`,
+        chapter: `学而 1-4`,
+        title: `日に三たび吾が身を省みる`,
+        category: `self`,
+        isNew: false,
+        genbun: `吾日三省吾身。`,
+        kakikudashi: `<ruby>吾<rt>われ</rt></ruby><ruby>日<rt>ひ</rt></ruby>に<ruby>三<rt>み</rt></ruby>たび<ruby>吾<rt>わ</rt></ruby>が<ruby>身<rt>み</rt></ruby>を<ruby>省<rt>かへり</rt></ruby>みる。`,
+        translation: `私は毎日、自分の行いを何度も振り返る。`,
+        connection: `一日の終わりに、友達への言葉や学習への取り組みを振り返ることに通じる。`,
+        questions: [
+          `今日の自分の言動で、「あれはよかったな」と思えることは何だろう？`,
+          `反対に、明日少しだけ変えてみたい言葉づかいや態度はあるかな？`
+        ],
+        selfCheck: [`毎日ふり返れている`, `たまに思い出す`, `今日からやってみる`],
+        tags: [`自分磨き`, `日々のふり返り`, `人間関係`]
+      },
+      {
+        id: 2,
+        numStr: `02`,
+        chapter: `学而 1-4`,
+        title: `伝へて習はざるか`,
+        category: `integrity`,
+        isNew: false,
+        genbun: `伝不習乎。`,
+        kakikudashi: `<ruby>伝<rt>つた</rt></ruby>へて<ruby>習<rt>なら</rt></ruby>はざるか。`,
+        translation: `人に伝えたことを、自分では十分に実践していないのではないか。`,
+        connection: `人に注意する前に、自分も同じことをできているか考える。`,
+        questions: [
+          `友達や後輩に「こうしよう」と言ったことを、自分自身も守れているだろうか？`,
+          `口だけでアドバイスせず、まず自分が手本を見せるにはどう行動できる？`
+        ],
+        selfCheck: [`自分も実践している`, `つい口だけになりがち`, `これから見直したい`],
+        tags: [`言行一致`, `リーダーシップ`, `自分磨き`]
+      },
+      {
+        id: 3,
+        numStr: `03`,
+        chapter: `学而 1-8`,
+        title: `忠信を主とす`,
+        category: `integrity`,
+        isNew: false,
+        genbun: `主忠信。`,
+        kakikudashi: `<ruby>忠信<rt>ちゅうしん</rt></ruby>を<ruby>主<rt>しゅ</rt></ruby>とす。`,
+        translation: `誠実であること、信頼を大切にすることを基本にする。`,
+        connection: `約束を守る、うそをつかない、係や委員の仕事に責任をもつことにつながる。`,
+        questions: [
+          `「小さな約束だからいいや」と後回しにしてしまいそうなことはないかな？`,
+          `クラスや部活で「この人になら任せられる」と思われる行動って何だろう？`
+        ],
+        selfCheck: [`約束を大切にしている`, `忙しくて忘れがち`, `誠実さを意識したい`],
+        tags: [`信頼関係`, `約束を守る`, `係・委員会`]
+      },
+      {
+        id: 4,
+        numStr: `04`,
+        chapter: `学而 1-12`,
+        title: `礼の用は、和を貴しと為す`,
+        category: `friends`,
+        isNew: false,
+        genbun: `礼之用、和為貴。`,
+        kakikudashi: `<ruby>礼<rt>れい</rt></ruby>の<ruby>用<rt>よう</rt></ruby>は、<ruby>和<rt>わ</rt></ruby>を<ruby>貴<rt>たっと</rt></ruby>しと<ruby>為<rt>な</rt></ruby>す。`,
+        translation: `礼儀を実践するときは、人との調和を大切にすることがよい。`,
+        connection: `あいさつや話し合いで、形だけでなく相手と気持ちよく関わることを考える。`,
+        questions: [
+          `ルールや正論を伝えるとき、相手が受け取りやすい言い方を工夫できているかな？`,
+          `クラスの話し合いで、みんなが気持ちよく意見を言える雰囲気にするには？`
+        ],
+        selfCheck: [`相手の気持ちも考える`, `ルール優先で厳しくなる`, `やわらかく伝えたい`],
+        tags: [`友達関係`, `話し合い`, `思いやり`]
+      },
+      {
+        id: 5,
+        numStr: `05`,
+        chapter: `学而 1-16`,
+        title: `人の己を知らざるを患へず`,
+        category: `love`,
+        isNew: false,
+        genbun: `不患人之不己知、患不知人也。`,
+        kakikudashi: `<ruby>人<rt>ひと</rt></ruby>の<ruby>己<rt>おのれ</rt></ruby>を<ruby>知<rt>し</rt></ruby>らざるを<ruby>患<rt>うれ</rt></ruby>へず、<ruby>人<rt>ひと</rt></ruby>を<ruby>知<rt>し</rt></ruby>らざるを<ruby>患<rt>うれ</rt></ruby>ふ。`,
+        translation: `人に理解されないことより、自分が人を理解していないことを心配しよう。`,
+        connection: `自分のことを分かってほしいと思うだけでなく、好きな人や友達の事情や気持ちを知ろうとする。`,
+        questions: [
+          `「なんで分かってくれないの」と落ち込む前に、相手の状況や気持ちを想像できたかな？`,
+          `好きな人や友達が今がんばっていること・悩んでいることに目を向けられている？`
+        ],
+        selfCheck: [`相手を知ろうとしている`, `分かってほしいが強い`, `相手の立場を想像したい`],
+        tags: [`片思い`, `友達関係`, `思いやり`]
+      },
+      {
+        id: 6,
+        numStr: `06`,
+        chapter: `為政 2-15`,
+        title: `学びて思はざれば則ち罔し`,
+        category: `study`,
+        isNew: false,
+        genbun: `学而不思則罔、思而不学則殆。`,
+        kakikudashi: `<ruby>学<rt>まな</rt></ruby>びて<ruby>思<rt>おも</rt></ruby>はざれば<ruby>則<rt>すなは</rt></ruby>ち<ruby>罔<rt>くら</rt></ruby>し、<ruby>思<rt>おも</rt></ruby>ひて<ruby>学<rt>まな</rt></ruby>ばざれば<ruby>則<rt>すなは</rt></ruby>ち<ruby>殆<rt>あやふ</rt></ruby>し。`,
+        translation: `学ぶだけで考えなければ理解できず、考えるだけで学ばなければ危うい。`,
+        connection: `情報をそのまま覚えるだけでも、自分の思い込みだけで判断するのでもなく、調べて考える。`,
+        questions: [
+          `テスト勉強で「丸暗記しただけ」で「なぜそうなるか」を飛ばしている単元はない？`,
+          `逆に、根拠を調べずに「きっとこうだろう」と思い込みで判断していないかな？`
+        ],
+        selfCheck: [`調べて考える両輪を意識`, `丸暗記になりがち`, `根拠を確かめたい`],
+        tags: [`テスト勉強`, `考える力`, `思い込み注意`]
+      },
+      {
+        id: 7,
+        numStr: `07`,
+        chapter: `為政 2-18`,
+        title: `多く聞きて疑はしきを闕く`,
+        category: `integrity`,
+        isNew: false,
+        genbun: `多聞闕疑、慎言其餘。`,
+        kakikudashi: `<ruby>多<rt>おほ</rt></ruby>く<ruby>聞<rt>き</rt></ruby>きて<ruby>疑<rt>うたが</rt></ruby>はしきを<ruby>闕<rt>か</rt></ruby>き、<ruby>其<rt>そ</rt></ruby>の<ruby>余<rt>よ</rt></ruby>を<ruby>慎<rt>つつし</rt></ruby>みて<ruby>言<rt>い</rt></ruby>ふ。`,
+        translation: `多くのことを聞き、疑わしいことは保留し、確かなことを慎重に話す。`,
+        connection: `SNSやうわさ話で、確かめていない情報を広めない姿勢に通じる。`,
+        questions: [
+          `グループLINEやSNSで見た話を、事実か確かめずに誰かに話してしまったことはない？`,
+          `「本当かな？」と一度立ち止まって保留する勇気を、どんな場面で持てるだろう？`
+        ],
+        selfCheck: [`確かめてから話す`, `うわさに乗りやすい`, `一呼吸おいて確認したい`],
+        tags: [`SNS・うわさ`, `慎重な言動`, `友達関係`]
+      },
+      {
+        id: 8,
+        numStr: `08`,
+        chapter: `八佾 3-3`,
+        title: `人にして仁ならずんば`,
+        category: `friends`,
+        isNew: false,
+        genbun: `人而不仁、如礼何。`,
+        kakikudashi: `<ruby>人<rt>ひと</rt></ruby>にして<ruby>仁<rt>じん</rt></ruby>ならずんば、<ruby>礼<rt>れい</rt></ruby>を<ruby>如何<rt>いかん</rt></ruby>せん。`,
+        translation: `思いやりの心がなければ、礼儀を守っても意味があるだろうか。`,
+        connection: `形式的にあいさつするだけでなく、相手を大切にする気持ちが伴っているか考える。`,
+        questions: [
+          `「ごめんね」「ありがとう」を、ただの形だけの言葉にしていないかな？`,
+          `朝のあいさつや返事に「相手を大事にする気持ち」をどう乗せられるだろう？`
+        ],
+        selfCheck: [`心をこめて接している`, `形式的になりがち`, `相手を見てあいさつしたい`],
+        tags: [`思いやり`, `あいさつ`, `友達関係`]
+      },
+      {
+        id: 9,
+        numStr: `09`,
+        chapter: `八佾 3-20`,
+        title: `楽しましめて淫せず`,
+        category: `love`,
+        isNew: true,
+        genbun: `関雎、楽而不淫、哀而不傷。`,
+        kakikudashi: `<ruby>関雎<rt>くわんしょ</rt></ruby>は、<ruby>楽<rt>たの</rt></ruby>しみて<ruby>淫<rt>いん</rt></ruby>せず、<ruby>哀<rt>かな</rt></ruby>しみて<ruby>傷<rt>やぶ</rt></ruby>らず。`,
+        translation: `恋と結婚を歌った詩『関雎』は、楽しさの中でも節度を失わず、悲しみの中でも心を壊しすぎない調和がある。`,
+        connection: `好きな人ができて舞い上がるときも、うまくいかず落ち込むときも、生活や相手への配慮を失わない心のバランスを学ぶ。`,
+        questions: [
+          `恋や推し活に夢中になりすぎて、勉強や友達・相手への気遣いが疎かになっていないかな？`,
+          `相手と楽しく過ごしつつ、お互いの境界線やペースを守るにはどうしたらいいだろう？`
+        ],
+        selfCheck: [`気持ちのバランスが良い`, `つい夢中になりすぎる`, `落ち込みをひきずりがち`],
+        tags: [`片思い`, `恋の悩み`, `心のバランス`]
+      },
+      {
+        id: 10,
+        numStr: `10`,
+        chapter: `里仁 4-1`,
+        title: `仁に里るを美と為す`,
+        category: `friends`,
+        isNew: false,
+        genbun: `里仁為美。`,
+        kakikudashi: `<ruby>仁<rt>じん</rt></ruby>に<ruby>里<rt>を</rt></ruby>るを<ruby>美<rt>び</rt></ruby>と<ruby>為<rt>な</rt></ruby>す。`,
+        translation: `思いやりのある人々の中に身を置くことは、よいことだ。`,
+        connection: `自分がどんな友達や集団と関わるか、周囲の雰囲気が自分に与える影響を考える。`,
+        questions: [
+          `今自分がよくいる場所は、お互いに思いやりを持って応援し合える雰囲気かな？`,
+          `クラスや部活を「思いやりのある居場所」にするために、自分ができる小さな一歩は？`
+        ],
+        selfCheck: [`温かい仲間に恵まれている`, `周りの空気に流されがち`, `自分が良い雰囲気を作りたい`],
+        tags: [`友達関係`, `居場所づくり`, `思いやり`]
+      },
+      {
+        id: 11,
+        numStr: `11`,
+        chapter: `里仁 4-5`,
+        title: `富と貴とは、是れ人の欲する所なり`,
+        category: `self`,
+        isNew: false,
+        genbun: `富与貴、是人之所欲也。`,
+        kakikudashi: `<ruby>富<rt>とみ</rt></ruby>と<ruby>貴<rt>たっと</rt></ruby>きとは、<ruby>是<rt>こ</rt></ruby>れ<ruby>人<rt>ひと</rt></ruby>の<ruby>欲<rt>ほっ</rt></ruby>する<ruby>所<rt>ところ</rt></ruby>なり。`,
+        translation: `豊かさや地位は、多くの人が望むものである。`,
+        connection: `人気や成績、持ち物など、誰もが欲しいと思うものとどう向き合うか考える。`,
+        questions: [
+          `「人気者になりたい」「いい点を取りたい」という気持ちは、どんな正しい努力に変えられる？`,
+          `もし手に入らなくても、自分の価値が下がるわけではないと覚えておけているかな？`
+        ],
+        selfCheck: [`正しい方法で目指している`, `他人と比べて焦りがち`, `自分の軸を大切にしたい`],
+        tags: [`自分磨き`, `承認欲求`, `テスト勉強`]
+      },
+      {
+        id: 12,
+        numStr: `12`,
+        chapter: `里仁 4-14`,
+        title: `位無きを患へず`,
+        category: `love`,
+        isNew: true,
+        genbun: `不患無位、患所以立。`,
+        kakikudashi: `<ruby>位<rt>くらゐ</rt></ruby><ruby>無<rt>な</rt></ruby>きを<ruby>患<rt>うれ</rt></ruby>へず、<ruby>立<rt>た</rt></ruby>つ<ruby>所以<rt>ゆゑん</rt></ruby>を<ruby>患<rt>うれ</rt></ruby>ふ。`,
+        translation: `地位や評判が得られないことを悩むのではなく、その立場にふさわしい実力や中身があるかを気にかけよう。`,
+        connection: `好きな人にどう思われているかやフォロワー数・人気ばかり気にするより、相手を思いやれる自分や頑張れる自分を磨く大切さに通じる。`,
+        questions: [
+          `「好かれたい」「認められたい」と思うあまり、自分の本当の魅力を磨くのを忘れていない？`,
+          `もし好きな人や憧れの人の前に堂々と立つとしたら、今どんな自分磨きを始めたい？`
+        ],
+        selfCheck: [`中身を磨くことに集中`, `相手の反応ばかり気になる`, `コツコツ自分を育てたい`],
+        tags: [`片思い`, `自分磨き`, `承認欲求`]
+      },
+      {
+        id: 13,
+        numStr: `13`,
+        chapter: `里仁 4-16`,
+        title: `君子は義に喩り`,
+        category: `integrity`,
+        isNew: false,
+        genbun: `君子喩於義、小人喩於利。`,
+        kakikudashi: `<ruby>君子<rt>くんし</rt></ruby>は<ruby>義<rt>ぎ</rt></ruby>に<ruby>喩<rt>さと</rt></ruby>り、<ruby>小人<rt>せうじん</rt></ruby>は<ruby>利<rt>り</rt></ruby>に<ruby>喩<rt>さと</rt></ruby>る。`,
+        translation: `立派な人は正しさを基準にし、そうでない人は利益を基準にする。`,
+        connection: `自分に得かどうかだけでなく、公平か、正しいかを判断基準にする。`,
+        questions: [
+          `掃除や係の仕事で、「誰も見ていないからサボろう」と損得で動いてしまいそうなときはない？`,
+          `みんなが嫌がる仕事でも「それが正しい」と思って引き受けたとき、どんな気持ちになるだろう？`
+        ],
+        selfCheck: [`正しさを基準に選べる`, `つい楽や得を選びがち`, `公平な判断を心がけたい`],
+        tags: [`誠実さ`, `公平`, `係・委員会`]
+      },
+      {
+        id: 14,
+        numStr: `14`,
+        chapter: `里仁 4-17`,
+        title: `賢を見ては斉しからんことを思ふ`,
+        category: `self`,
+        isNew: false,
+        genbun: `見賢思斉焉、見不賢而内自省也。`,
+        kakikudashi: `<ruby>賢<rt>けん</rt></ruby>を<ruby>見<rt>み</rt></ruby>ては<ruby>斉<rt>ひと</rt></ruby>しからんことを<ruby>思<rt>おも</rt></ruby>ひ、<ruby>不賢<rt>ふけん</rt></ruby>を<ruby>見<rt>み</rt></ruby>ては<ruby>内<rt>うち</rt></ruby>に<ruby>自<rt>みづか</rt></ruby>ら<ruby>省<rt>かへり</rt></ruby>みる。`,
+        translation: `優れた人を見たら見習い、よくない行動を見たら自分を振り返る。`,
+        connection: `友達のよいところを取り入れ、他人の失敗を見たときは自分も同じことをしていないか考える。`,
+        questions: [
+          `クラスや部活で「すごいな、素敵だな」と思う人の、どの行動を明日から真似できそう？`,
+          `誰かの言動にイラッとしたとき、「自分も似たことをしていないかな」と振り返れる？`
+        ],
+        selfCheck: [`人の良い所を真似できる`, `嫉妬や批判になりがち`, `鏡にして振り返りたい`],
+        tags: [`自分磨き`, `友達関係`, `日々のふり返り`]
+      },
+      {
+        id: 15,
+        numStr: `15`,
+        chapter: `里仁 4-22`,
+        title: `古者、言を之れ出ださざるは`,
+        category: `integrity`,
+        isNew: false,
+        genbun: `古者言之不出、恥躬之不逮也。`,
+        kakikudashi: `<ruby>古者<rt>いにしへ</rt></ruby>、<ruby>言<rt>げん</rt></ruby>を<ruby>之<rt>こ</rt></ruby>れ<ruby>出<rt>い</rt></ruby>ださざるは、<ruby>躬<rt>み</rt></ruby>の<ruby>逮<rt>およ</rt></ruby>ばざるを<ruby>恥<rt>は</rt></ruby>づればなり。`,
+        translation: `昔の人が軽々しく発言しなかったのは、自分の行動が言葉に及ばないことを恥じたからだ。`,
+        connection: `「やる」と言ったことを実行する。発言と行動を一致させることを考える。`,
+        questions: [
+          `「テスト前だから毎日2時間やる」「絶対直す」と宣言したまま、行動が追いついていないことはない？`,
+          `大きなことを言う前に、まず今日ひとつ確実にやり切れることは何だろう？`
+        ],
+        selfCheck: [`言ったことはやり切る`, `つい勢いで約束しがち`, `実行してから語りたい`],
+        tags: [`言行一致`, `テスト勉強`, `信頼関係`]
+      },
+      {
+        id: 16,
+        numStr: `16`,
+        chapter: `里仁 4-24`,
+        title: `言に訥にして、行に敏ならんと欲す`,
+        category: `integrity`,
+        isNew: false,
+        genbun: `君子欲訥於言、而敏於行。`,
+        kakikudashi: `<ruby>君子<rt>くんし</rt></ruby>は<ruby>言<rt>げん</rt></ruby>に<ruby>訥<rt>とつ</rt></ruby>にして、<ruby>行<rt>かう</rt></ruby>に<ruby>敏<rt>びん</rt></ruby>ならんと<ruby>欲<rt>ほっ</rt></ruby>す。`,
+        translation: `立派な人は、言葉は慎重にし、行動は素早くしようとする。`,
+        connection: `口だけでなく、実際に行動することの大切さを考える。`,
+        questions: [
+          `「あとでやる」と言い訳するより、まず5分だけ動いてみるなら今すぐ何ができる？`,
+          `おしゃべりで誰かを傷つけないために、発言を控えめにして行動で示したほうがよい場面は？`
+        ],
+        selfCheck: [`すぐ行動に移せる`, `言い訳が増えがち`, `まず動いてみたい`],
+        tags: [`行動力`, `言行一致`, `部活・継続`]
+      },
+      {
+        id: 17,
+        numStr: `17`,
+        chapter: `里仁 4-25`,
+        title: `徳は孤ならず、必ず隣有り`,
+        category: `friends`,
+        isNew: false,
+        genbun: `徳不孤、必有隣。`,
+        kakikudashi: `<ruby>徳<rt>とく</rt></ruby>は<ruby>孤<rt>こ</rt></ruby>ならず、<ruby>必<rt>かなら</rt></ruby>ず<ruby>隣有<rt>となりあ</rt></ruby>り。`,
+        translation: `徳のある人は孤立せず、必ず仲間ができる。`,
+        connection: `正しいと思う行動を続けることが、信頼できる仲間との関係につながる。`,
+        questions: [
+          `周りに流されて無理に合わせるより、誠実な行動を続けていたら自然に分かり合えた経験はある？`,
+          `今は少し孤独を感じていても、自分が大切にしたい正しい姿勢は何だろう？`
+        ],
+        selfCheck: [`誠実さで仲間と繋がれる`, `孤立が怖くて流されがち`, `自分の正しさを信じたい`],
+        tags: [`友達関係`, `信頼関係`, `相手への合わせすぎ`]
+      },
+      {
+        id: 18,
+        numStr: `18`,
+        chapter: `公冶長 5-15`,
+        title: `敏にして学を好み、下問を恥ぢず`,
+        category: `study`,
+        isNew: false,
+        genbun: `敏而好学、不恥下問。`,
+        kakikudashi: `<ruby>敏<rt>びん</rt></ruby>にして<ruby>学<rt>がく</rt></ruby>を<ruby>好<rt>この</rt></ruby>み、<ruby>下問<rt>かもん</rt></ruby>を<ruby>恥<rt>は</rt></ruby>ぢず。`,
+        translation: `学ぶことに熱心で、年下や立場の下の人に質問することも恥ずかしがらない。`,
+        connection: `分からないことを誰にでも尋ねる。質問することは恥ではないと考える。`,
+        questions: [
+          `「こんな初歩的なことを聞いたら恥ずかしい」と、質問をためらっている問題はない？`,
+          `後輩や友達が得意なことを、素直に「教えて！」と聞けたらどんな世界が広がるだろう？`
+        ],
+        selfCheck: [`素直に質問できる`, `プライドで聞きにくい`, `誰からでも学んでみたい`],
+        tags: [`テスト勉強`, `素直さ`, `質問する勇気`]
+      },
+      {
+        id: 19,
+        numStr: `19`,
+        chapter: `雍也 6-20`,
+        title: `之を楽しむ者に如かず`,
+        category: `study`,
+        isNew: false,
+        genbun: `知之者不如好之者、好之者不如楽之者。`,
+        kakikudashi: `<ruby>之<rt>これ</rt></ruby>を<ruby>知<rt>し</rt></ruby>る<ruby>者<rt>もの</rt></ruby>は<ruby>之<rt>これ</rt></ruby>を<ruby>好<rt>この</rt></ruby>む<ruby>者<rt>もの</rt></ruby>に<ruby>如<rt>し</rt></ruby>かず、<ruby>之<rt>これ</rt></ruby>を<ruby>好<rt>この</rt></ruby>む<ruby>者<rt>もの</rt></ruby>は<ruby>之<rt>これ</rt></ruby>を<ruby>楽<rt>たの</rt></ruby>しむ<ruby>者<rt>もの</rt></ruby>に<ruby>如<rt>し</rt></ruby>かず。`,
+        translation: `知っている人より好きな人、好きな人より楽しんでいる人の方が深く学べる。`,
+        connection: `勉強や趣味で、楽しみながら取り組むことが成長につながると考える。`,
+        questions: [
+          `「やらなきゃ」と思っている勉強や練習に、ゲーム感覚や面白さを見つける工夫はできる？`,
+          `自分が今「時間を忘れて楽しめること」は、どんな学びや将来につながりそう？`
+        ],
+        selfCheck: [`楽しみながら学べている`, `義務感でつらいときがある`, `面白さを見つけてみたい`],
+        tags: [`テスト勉強`, `やる気`, `部活・継続`]
+      },
+      {
+        id: 20,
+        numStr: `20`,
+        chapter: `雍也 6-23`,
+        title: `知者は水を楽しみ、仁者は山を楽しむ`,
+        category: `self`,
+        isNew: false,
+        genbun: `知者楽水、仁者楽山。`,
+        kakikudashi: `<ruby>知者<rt>ちしゃ</rt></ruby>は<ruby>水<rt>みづ</rt></ruby>を<ruby>楽<rt>たの</rt></ruby>しみ、<ruby>仁者<rt>じんしゃ</rt></ruby>は<ruby>山<rt>やま</rt></ruby>を<ruby>楽<rt>たの</rt></ruby>しむ。`,
+        translation: `知恵のある人は水のように変化を楽しみ、思いやりのある人は山のようにどっしりと落ち着いている。`,
+        connection: `人によって好みや感じ方が違うことを知り、自然や身近なものから自分なりの価値を見つける。`,
+        questions: [
+          `自分はフットワークの軽い「水タイプ」と、どっしり受け止める「山タイプ」、どちらに近いかな？`,
+          `自分とは違うタイプの友達や好きな人の良さを、どう認め合えるだろう？`
+        ],
+        selfCheck: [`自分の個性が分かる`, `他人のタイプが気になる`, `違いを面白がりたい`],
+        tags: [`自己理解`, `多様性`, `友達関係`]
+      },
+      {
+        id: 21,
+        numStr: `21`,
+        chapter: `雍也 6-30`,
+        title: `仁者は難きを先にして獲るを後にす`,
+        category: `challenge`,
+        isNew: false,
+        genbun: `仁者先難而後獲。`,
+        kakikudashi: `<ruby>仁者<rt>じんしゃ</rt></ruby>は<ruby>難<rt>かた</rt></ruby>きを<ruby>先<rt>さき</rt></ruby>にして<ruby>獲<rt>う</rt></ruby>るを<ruby>後<rt>のち</rt></ruby>にす。`,
+        translation: `思いやりのある人は、まず難しいことに取り組み、成果を得るのは後にする。`,
+        connection: `面倒な役割や大変な仕事を先に引き受け、結果だけを求めない姿勢を考える。`,
+        questions: [
+          `部活の準備や後片付け、苦手な単元など「面倒なこと」を先に片付けるとどんな良いことがある？`,
+          `すぐ結果が出なくても、今積み重ねている努力を信じて続けられているかな？`
+        ],
+        selfCheck: [`難しいことから取り組める`, `楽なこと・結果ばかり求めがち`, `まず大変な一歩を踏み出したい`],
+        tags: [`部活・継続`, `苦手克服`, `誠実さ`]
+      },
+      {
+        id: 22,
+        numStr: `22`,
+        chapter: `述而 7-8`,
+        title: `憤せざれば啓せず`,
+        category: `study`,
+        isNew: false,
+        genbun: `不憤不啓、不悱不発。`,
+        kakikudashi: `<ruby>憤<rt>ふん</rt></ruby>せざれば<ruby>啓<rt>けい</rt></ruby>せず、<ruby>悱<rt>ひ</rt></ruby>せざれば<ruby>発<rt>はっ</rt></ruby>せず。`,
+        translation: `自分で考えようとしない人には教えず、言いたいことを言葉にできず悩む人には助けを与える。`,
+        connection: `すぐ答えを見るのではなく、まず自分で悩み抜いてからヒントや助けを求める学び方を考える。`,
+        questions: [
+          `わからない問題を見たとき、5分だけでも自分の頭で考え抜く時間を作れているかな？`,
+          `「どこまで分かって、どこからがモヤモヤしているか」を言葉にして質問してみよう！`
+        ],
+        selfCheck: [`まず自分で考え抜く`, `すぐ答えや解説を見がち`, `疑問を言葉にしてみたい`],
+        tags: [`テスト勉強`, `考える力`, `質問する勇気`]
+      },
+      {
+        id: 23,
+        numStr: `23`,
+        chapter: `述而 7-16`,
+        title: `疏食を飯ひ、水を飲む`,
+        category: `self`,
+        isNew: false,
+        genbun: `飯疏食、飲水、曲肱而枕之、楽亦在其中矣。`,
+        kakikudashi: `<ruby>疏食<rt>そし</rt></ruby>を<ruby>飯<rt>くら</rt></ruby>ひ、<ruby>水<rt>みづ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>み、<ruby>肱<rt>ひぢ</rt></ruby>を<ruby>曲<rt>ま</rt></ruby>げて<ruby>之<rt>これ</rt></ruby>を<ruby>枕<rt>まくら</rt></ruby>とす。<ruby>楽<rt>たの</rt></ruby>しみ<ruby>亦<rt>また</rt></ruby><ruby>其<rt>そ</rt></ruby>の<ruby>中<rt>うち</rt></ruby>に<ruby>在<rt>あ</rt></ruby>り。`,
+        translation: `質素な食事や暮らしの中にも、楽しみはある。`,
+        connection: `高価な物や特別な出来事だけでなく、日常の小さな楽しみを見つける。`,
+        questions: [
+          `「あれを持っていないから」と誰かと比べるのをやめたとき、今の毎日にどんな小さな幸せがある？`,
+          `放課後の帰り道や家族との会話など、今日見つけた「ちょっとした楽しみ」は何だろう？`
+        ],
+        selfCheck: [`日常の小さな幸せに気づける`, `人と比べて足りないと思いがち`, `今日の嬉しいことを探したい`],
+        tags: [`心のバランス`, `自己理解`, `日常の幸せ`]
+      },
+      {
+        id: 24,
+        numStr: `24`,
+        chapter: `述而 7-21`,
+        title: `三人行けば、必ず我が師有り`,
+        category: `study`,
+        isNew: false,
+        genbun: `三人行、必有我師焉。`,
+        kakikudashi: `<ruby>三人<rt>さんにん</rt></ruby><ruby>行<rt>ゆ</rt></ruby>けば、<ruby>必<rt>かなら</rt></ruby>ず<ruby>我<rt>わ</rt></ruby>が<ruby>師有<rt>しあ</rt></ruby>り。`,
+        translation: `何人かで行動すれば、必ず自分が学べる人がいる。`,
+        connection: `友達の得意なことや考え方から学び、誰からでも学べる姿勢をもつ。`,
+        questions: [
+          `あまり話したことがないクラスメイトにも、実はすごい特技や良さがあるかもしれない。誰を観察してみよう？`,
+          `友達のノート術や声かけなど、「盗んでみたいワザ」は身近に何がある？`
+        ],
+        selfCheck: [`誰からでも学べる`, `苦手意識で壁を作りやすい`, `周りの良さを探したい`],
+        tags: [`友達関係`, `テスト勉強`, `素直さ`]
+      },
+      {
+        id: 25,
+        numStr: `25`,
+        chapter: `述而 7-21`,
+        title: `其の善き者を択びて之に従ふ`,
+        category: `self`,
+        isNew: false,
+        genbun: `択其善者而従之、其不善者而改之。`,
+        kakikudashi: `<ruby>其<rt>そ</rt></ruby>の<ruby>善<rt>よ</rt></ruby>き<ruby>者<rt>もの</rt></ruby>を<ruby>択<rt>えら</rt></ruby>びて<ruby>之<rt>これ</rt></ruby>に<ruby>従<rt>したが</rt></ruby>ひ、<ruby>其<rt>そ</rt></ruby>の<ruby>善<rt>よ</rt></ruby>からざる<ruby>者<rt>もの</rt></ruby>は<ruby>之<rt>これ</rt></ruby>を<ruby>改<rt>あらた</rt></ruby>む。`,
+        translation: `人のよいところを見習い、よくないところは自分を改める材料にする。`,
+        connection: `他人の行動を批判するだけでなく、自分の成長に生かす。`,
+        questions: [
+          `「あの人のここが嫌だな」と思ったとき、心の中で文句を言うだけで終わらせていない？`,
+          `人の良いところを1つ、気をつけたいところを1つ、自分のノートに活かすとしたら何だろう？`
+        ],
+        selfCheck: [`どちらも学びに変えられる`, `つい人の欠点だけ見がち`, `自分の成長材料にしたい`],
+        tags: [`自分磨き`, `日々のふり返り`, `友達関係`]
+      },
+      {
+        id: 26,
+        numStr: `26`,
+        chapter: `述而 7-30`,
+        title: `譬へば山を為るがごとし`,
+        category: `challenge`,
+        isNew: false,
+        genbun: `譬如為山、未成一簣。`,
+        kakikudashi: `<ruby>譬<rt>たと</rt></ruby>へば<ruby>山<rt>やま</rt></ruby>を<ruby>為<rt>つく</rt></ruby>るがごとし。<ruby>未<rt>いま</rt></ruby>だ<ruby>一簣<rt>いっき</rt></ruby>を<ruby>成<rt>な</rt></ruby>さざるも。`,
+        translation: `山を築くとき、あと一杯の土を積まなければ完成しない（ここでやめるのも、もう一杯積むのも自分次第）。`,
+        connection: `目標達成の直前であきらめず、最後までやり抜くことの大切さを考える。`,
+        questions: [
+          `「あとちょっとで終わるのに」というところで気が緩んだり、あきらめたりしそうなことはない？`,
+          `今続けている勉強や部活で、「もう一杯の土」を積むとしたら、今日できることは何？`
+        ],
+        selfCheck: [`最後まで粘り強くやれる`, `ゴール直前で諦めがち`, `あと一歩を踏み出したい`],
+        tags: [`部活・継続`, `目標達成`, `テスト勉強`]
+      },
+      {
+        id: 27,
+        numStr: `27`,
+        chapter: `泰伯 8-7`,
+        title: `任重くして道遠し`,
+        category: `challenge`,
+        isNew: false,
+        genbun: `士不可以不弘毅、任重而道遠。`,
+        kakikudashi: `<ruby>士<rt>し</rt></ruby>は<ruby>以<rt>もっ</rt></ruby>て<ruby>弘毅<rt>こうき</rt></ruby>ならざるべからず。<ruby>任<rt>にん</rt></ruby><ruby>重<rt>おも</rt></ruby>くして<ruby>道<rt>みち</rt></ruby><ruby>遠<rt>とほ</rt></ruby>し。`,
+        translation: `志を持つ人は、広い心と強い意志を持たなければならない。責任は重く、道のりは長い。`,
+        connection: `委員会や係、部活動で中堅・リーダーを担うとき、粘り強さと広い視野が必要になる。`,
+        questions: [
+          `中2になって先輩と後輩の間に立つ今、どんな「広い心」と「粘り強さ」が求められているだろう？`,
+          `長期的な目標に向けて焦らず進み続けるために、誰と支え合えるかな？`
+        ],
+        selfCheck: [`責任を持って粘り強く進む`, `プレッシャーに負けそう`, `広い視野を意識したい`],
+        tags: [`部活・継続`, `リーダーシップ`, `係・委員会`]
+      },
+      {
+        id: 28,
+        numStr: `28`,
+        chapter: `子罕 9-17`,
+        title: `逝く者は斯くの如きか`,
+        category: `challenge`,
+        isNew: false,
+        genbun: `逝者如斯夫、不舍昼夜。`,
+        kakikudashi: `<ruby>逝<rt>ゆ</rt></ruby>く<ruby>者<rt>もの</rt></ruby>は<ruby>斯<rt>か</rt></ruby>くの<ruby>如<rt>ごと</rt></ruby>きか、<ruby>昼夜<rt>ちゅうや</rt></ruby>を<ruby>舎<rt>お</rt></ruby>かず。`,
+        translation: `過ぎ去るものは、この川の流れのようだ。昼も夜も止まらない。`,
+        connection: `時間は戻らない。スマホを見て過ぎていく時間ではなく、今できることを大切にする。`,
+        questions: [
+          `「あとでやろう」と先延ばしにしているうちに、過ぎ去ってしまった時間はなかったかな？`,
+          `中学2年生の「今この瞬間」しかできない挑戦や思い出づくりは何だろう？`
+        ],
+        selfCheck: [`今を大切に過ごせている`, `スマホ等で時間が過ぎがち`, `今日の1時間を大事にしたい`],
+        tags: [`時間管理`, `部活・継続`, `やる気`]
+      },
+      {
+        id: 29,
+        numStr: `29`,
+        chapter: `子罕 9-23`,
+        title: `後生畏るべし`,
+        category: `challenge`,
+        isNew: false,
+        genbun: `後生可畏。`,
+        kakikudashi: `<ruby>後生<rt>こうせい</rt></ruby><ruby>畏<rt>おそ</rt></ruby>るべし。`,
+        translation: `若い人は、将来どれほど成長するか分からず、敬うべき存在だ。`,
+        connection: `今できないことがあっても、努力や経験によってこれから大きく成長できると信じる。`,
+        questions: [
+          `「自分には無理」と勝手に自分の可能性にフタをしてしまっていることはない？`,
+          `半年後・1年後の自分が今の自分を見たら、「よく頑張った！」と言いたくなるような挑戦は何？`
+        ],
+        selfCheck: [`自分の伸びしろを信じられる`, `自信をなくしがち`, `小さな挑戦を始めたい`],
+        tags: [`自己肯定感`, `部活・継続`, `目標達成`]
+      },
+      {
+        id: 30,
+        numStr: `30`,
+        chapter: `子罕 9-25`,
+        title: `過てば則ち改むるに憚ること勿れ`,
+        category: `integrity`,
+        isNew: false,
+        genbun: `主忠信、過則勿憚改。`,
+        kakikudashi: `<ruby>忠信<rt>ちゅうしん</rt></ruby>を<ruby>主<rt>しゅ</rt></ruby>とし、<ruby>過<rt>あやま</rt></ruby>てば<ruby>則<rt>すなは</rt></ruby>ち<ruby>改<rt>あらた</rt></ruby>むるに<ruby>憚<rt>はばか</rt></ruby>ること<ruby>勿<rt>なか</rt></ruby>れ。`,
+        translation: `誠実さと信頼を大切にし、間違えたらためらわず改める。`,
+        connection: `失敗や過ちを隠さず、すぐに謝ったり改善したりすることにつながる。`,
+        questions: [
+          `「恥ずかしい」「怒られるかも」と思って、ミスや言い過ぎをそのままにしてしまったことはない？`,
+          `もし誰かに謝りたいことや直したいことがあるなら、今どんな一言を伝えられるだろう？`
+        ],
+        selfCheck: [`すぐ謝ってやり直せる`, `意地を張ってしまいやすい`, `素直に直していきたい`],
+        tags: [`失敗・やり直し`, `素直さ`, `信頼関係`]
+      },
+      {
+        id: 31,
+        numStr: `31`,
+        chapter: `子罕 9-28`,
+        title: `歳寒くして松柏の後れて凋むを知る`,
+        category: `challenge`,
+        isNew: false,
+        genbun: `歳寒、然後知松柏之後凋也。`,
+        kakikudashi: `<ruby>歳寒<rt>としさむ</rt></ruby>くして、<ruby>然<rt>しか</rt></ruby>る<ruby>後<rt>のち</rt></ruby>に<ruby>松柏<rt>しょうはく</rt></ruby>の<ruby>後<rt>おく</rt></ruby>れて<ruby>凋<rt>しぼ</rt></ruby>むを<ruby>知<rt>し</rt></ruby>る。`,
+        translation: `寒さが厳しくなって初めて、松や柏が最後まで葉を落とさないことが分かる。`,
+        connection: `うまくいかない困難なときこそ、その人の本当の強さや誠実さが見えてくる。`,
+        questions: [
+          `試合に負けたときやテストが悪かったときなど、ピンチの場面でどんな態度をとれる自分でありたい？`,
+          `苦しいときに支えてくれた友達や仲間の誠実さに、改めて気づいた経験はあるかな？`
+        ],
+        selfCheck: [`ピンチのときほど踏ん張れる`, `つらいと投げ出しがち`, `誠実さを貫きたい`],
+        tags: [`部活・継続`, `失敗・やり直し`, `誠実さ`]
+      },
+      {
+        id: 32,
+        numStr: `32`,
+        chapter: `顔淵 12-1`,
+        title: `己に克ちて礼に復るを仁と為す`,
+        category: `self`,
+        isNew: false,
+        genbun: `克己復礼為仁。`,
+        kakikudashi: `<ruby>己<rt>おのれ</rt></ruby>に<ruby>克<rt>か</rt></ruby>ちて<ruby>礼<rt>れい</rt></ruby>に<ruby>復<rt>かへ</rt></ruby>るを<ruby>仁<rt>じん</rt></ruby>と<ruby>為<rt>な</rt></ruby>す。`,
+        translation: `自分の欲望を抑え、礼にかなった行動をすることが思いやりにつながる。`,
+        connection: `感情のままに行動せず、相手や場にふさわしい行動を選ぶ。`,
+        questions: [
+          `イライラしたときや眠くて怠けたいとき、「もう一人の自分」にブレーキをかける合言葉はある？`,
+          `感情のままぶつけるのではなく、相手や場にふさわしい言葉を選び直せたら何が変わりそう？`
+        ],
+        selfCheck: [`感情をコントロールできる`, `ついイライラをぶつけがち`, `一呼吸おいて選びたい`],
+        tags: [`心のバランス`, `自己理解`, `思いやり`]
+      },
+      {
+        id: 33,
+        numStr: `33`,
+        chapter: `顔淵 12-10`,
+        title: `愛するときは其の生を欲し`,
+        category: `love`,
+        isNew: true,
+        genbun: `愛之欲其生、悪之欲其死。`,
+        kakikudashi: `<ruby>之<rt>これ</rt></ruby>を<ruby>愛<rt>あい</rt></ruby>するときは<ruby>其<rt>そ</rt></ruby>の<ruby>生<rt>せい</rt></ruby>を<ruby>欲<rt>ほっ</rt></ruby>し、<ruby>之<rt>これ</rt></ruby>を<ruby>悪<rt>にく</rt></ruby>むときは<ruby>其<rt>そ</rt></ruby>の<ruby>死<rt>し</rt></ruby>を<ruby>欲<rt>ほっ</rt></ruby>す。`,
+        translation: `人を好きなときは幸せを願い、嫌いになるとつい相手の不幸を願ってしまう。そんな感情の揺れ動きが心の迷いなのだ。`,
+        connection: `好きな人が他の人と仲良くしていて嫉妬したり、「好き」と「嫌い」の感情が極端に揺れたりするとき、自分の心を客観的に見つめるヒントになる。`,
+        questions: [
+          `好きな人や友達への気持ちが「大好き」から急に「もう知らない！」と極端に揺れてしまうことはない？`,
+          `嫉妬やモヤモヤが湧いたとき、「いま心が迷っているな」と一歩引いて見つめ直すにはどうする？`
+        ],
+        selfCheck: [`感情の波を客観視できる`, `好き嫌いで揺れやすい`, `冷静に心を見つめたい`],
+        tags: [`片思い`, `恋の悩み`, `心のバランス`]
+      },
+      {
+        id: 34,
+        numStr: `34`,
+        chapter: `顔淵 12-12`,
+        title: `君子は人の美を成す`,
+        category: `friends`,
+        isNew: false,
+        genbun: `君子成人之美、不成人之悪。`,
+        kakikudashi: `<ruby>君子<rt>くんし</rt></ruby>は<ruby>人<rt>ひと</rt></ruby>の<ruby>美<rt>び</rt></ruby>を<ruby>成<rt>な</rt></ruby>し、<ruby>人<rt>ひと</rt></ruby>の<ruby>悪<rt>あく</rt></ruby>を<ruby>成<rt>な</rt></ruby>さず。`,
+        translation: `立派な人は他人のよいところを伸ばし、悪いところを助長しない。`,
+        connection: `友達のよい行動を応援し、悪ふざけや陰口、仲間外れに加わらない。`,
+        questions: [
+          `友達が挑戦しようとしているとき、茶化さずに「いいね、応援するよ！」と言えているかな？`,
+          `場の空気に押されて悪ふざけや陰口に乗りそうなとき、どうやって抜け出せるだろう？`
+        ],
+        selfCheck: [`人の良さを応援できる`, `ノリで悪ふざけに乗りやすい`, `応援し合える仲間でいたい`],
+        tags: [`友達関係`, `SNS・うわさ`, `思いやり`]
+      },
+      {
+        id: 35,
+        numStr: `35`,
+        chapter: `顔淵 12-22`,
+        title: `人を愛す`,
+        category: `love`,
+        isNew: true,
+        genbun: `樊遅問仁。子曰、愛人。`,
+        kakikudashi: `<ruby>樊遅<rt>はんち</rt></ruby>、<ruby>仁<rt>じん</rt></ruby>を<ruby>問<rt>と</rt></ruby>ふ。<ruby>子<rt>し</rt></ruby><ruby>曰<rt>いは</rt></ruby>く、「<ruby>人<rt>ひと</rt></ruby>を<ruby>愛<rt>あい</rt></ruby>す」と。`,
+        translation: `弟子の樊遅が「思いやり（仁）とは何ですか」と尋ねると、孔子は「人を愛し大切にすることだ」と一言で答えた。`,
+        connection: `好きな人を想う気持ちも、友達や家族を大事にする心も、相手が笑顔でいてほしいと願う「思いやり」がすべての土台になる。`,
+        questions: [
+          `好きな人や大切な人に接するとき、「自分がどう見られるか」より「相手が嬉しくなるか」を考えられている？`,
+          `今日一日の中で、誰かに向けた小さな「愛（思いやり）」を行動で表すとしたら何ができる？`
+        ],
+        selfCheck: [`相手の幸せを願える`, `自分中心になりがち`, `優しい行動を1つ選びたい`],
+        tags: [`片思い`, `思いやり`, `友達関係`]
+      },
+      {
+        id: 36,
+        numStr: `36`,
+        chapter: `子路 13-23`,
+        title: `和して同ぜず`,
+        category: `friends`,
+        isNew: true,
+        genbun: `君子和而不同、小人同而不和。`,
+        kakikudashi: `<ruby>君子<rt>くんし</rt></ruby>は<ruby>和<rt>わ</rt></ruby>して<ruby>同<rt>どう</rt></ruby>ぜず、<ruby>小人<rt>せうじん</rt></ruby>は<ruby>同<rt>どう</rt></ruby>じて<ruby>和<rt>わ</rt></ruby>せず。`,
+        translation: `立派な人は相手と仲良く調和しながらも自分の考えを失って流されない。そうでない人は表面だけ同調して本当の調和ができない。`,
+        connection: `好きな人や友達グループに嫌われたくなくて無理に意見を合わせるより、相手を尊重しつつ自分の気持ちも大切にする関係を築く。`,
+        questions: [
+          `「みんなと違う意見を言ったら浮くかも」と、自分の本音を押し込めてばかりいないかな？`,
+          `相手を否定せずに「私はこう思うんだ」と穏やかに伝えられるのは、どんな関係だろう？`
+        ],
+        selfCheck: [`自分の考えも大切にできる`, `相手に合わせすぎて疲れる`, `尊重し合える関係を築きたい`],
+        tags: [`相手への合わせすぎ`, `友達関係`, `片思い`]
+      },
+      {
+        id: 37,
+        numStr: `37`,
+        chapter: `子路 13-26`,
+        title: `君子は泰にして驕らず`,
+        category: `self`,
+        isNew: false,
+        genbun: `君子泰而不驕、小人驕而不泰。`,
+        kakikudashi: `<ruby>君子<rt>くんし</rt></ruby>は<ruby>泰<rt>たい</rt></ruby>にして<ruby>驕<rt>おご</rt></ruby>らず、<ruby>小人<rt>せうじん</rt></ruby>は<ruby>驕<rt>おご</rt></ruby>りて<ruby>泰<rt>たい</rt></ruby>ならず。`,
+        translation: `立派な人は落ち着いていて威張らず、そうでない人は威張っていても心に余裕がない。`,
+        connection: `自信をもつことと、他人を見下したりマウントをとったりすることの違いを考える。`,
+        questions: [
+          `テストや部活でうまくいったとき、つい誰かに自慢したり見下したりする気持ちが出ていない？`,
+          `本当に実力があって「心に余裕がある人」って、周りにどんな態度をとっているだろう？`
+        ],
+        selfCheck: [`落ち着いて謙虚でいられる`, `成果が出ると調子に乗りやすい`, `余裕のある姿勢を目指したい`],
+        tags: [`自己肯定感`, `自分磨き`, `友達関係`]
+      },
+      {
+        id: 38,
+        numStr: `38`,
+        chapter: `衛霊公 15-21`,
+        title: `君子は諸を己に求む`,
+        category: `self`,
+        isNew: false,
+        genbun: `君子求諸己、小人求諸人。`,
+        kakikudashi: `<ruby>君子<rt>くんし</rt></ruby>は<ruby>諸<rt>これ</rt></ruby>を<ruby>己<rt>おのれ</rt></ruby>に<ruby>求<rt>もと</rt></ruby>め、<ruby>小人<rt>せうじん</rt></ruby>は<ruby>諸<rt>これ</rt></ruby>を<ruby>人<rt>ひと</rt></ruby>に<ruby>求<rt>もと</rt></ruby>む。`,
+        translation: `立派な人は自分に原因を求め、そうでない人は他人に原因を求める。`,
+        connection: `失敗したときに先生や友達のせいだけにせず、自分にできる改善を考える。`,
+        questions: [
+          `うまくいかなかったとき、「環境のせい」「あいつのせい」で思考を止めてしまっていない？`,
+          `100%相手のせいではなく「次に自分が変えられる10%」を探すとしたら何だろう？`
+        ],
+        selfCheck: [`自分にできる改善を探せる`, `人や環境のせいにしがち`, `次の行動に目を向けたい`],
+        tags: [`失敗・やり直し`, `自分磨き`, `部活・継続`]
+      },
+      {
+        id: 39,
+        numStr: `39`,
+        chapter: `衛霊公 15-30`,
+        title: `過ちて改めざる、是れを過ちと謂ふ`,
+        category: `study`,
+        isNew: false,
+        genbun: `過而不改、是謂過矣。`,
+        kakikudashi: `<ruby>過<rt>あやま</rt></ruby>ちて<ruby>改<rt>あらた</rt></ruby>めざる、<ruby>是<rt>こ</rt></ruby>れを<ruby>過<rt>あやま</rt></ruby>ちと<ruby>謂<rt>い</rt></ruby>ふ。`,
+        translation: `間違いをしても改めないことこそ、本当の間違いである。`,
+        connection: `間違いを恐れて何もしないのではなく、間違いを認めて修正することが成長につながる。`,
+        questions: [
+          `テストの解き直しやミスノートを、「見たくないから」と放置しているものはないかな？`,
+          `失敗そのものより「修正しないこと」がもったいないと知ったら、どのミスから見直してみよう？`
+        ],
+        selfCheck: [`間違いをすぐ直せる`, `ミスを見直すのが苦手`, `解き直しをチャンスにしたい`],
+        tags: [`失敗・やり直し`, `テスト勉強`, `素直さ`]
+      },
+      {
+        id: 40,
+        numStr: `40`,
+        chapter: `陽貨 17-2`,
+        title: `性、相近し。習、相遠し`,
+        category: `study`,
+        isNew: false,
+        genbun: `性相近也、習相遠也。`,
+        kakikudashi: `<ruby>性<rt>せい</rt></ruby>、<ruby>相近<rt>あひちか</rt></ruby>し。<ruby>習<rt>ならひ</rt></ruby>、<ruby>相遠<rt>あひとほ</rt></ruby>し。`,
+        translation: `人の生まれ持った性質は似ているが、日々の習慣によって大きく違ってくる。`,
+        connection: `生まれつきのセンスのせいではなく、毎日の小さな習慣や努力によって考え方や行動は変わっていく。`,
+        questions: [
+          `「自分はもともと苦手だから」と決めつけて、毎日の習慣を変えるチャンスを逃していない？`,
+          `明日から「1日10分だけ」続けてみたい良い習慣を1つ決めるとしたら何にする？`
+        ],
+        selfCheck: [`良い習慣を積み重ねている`, `生まれつきと諦めがち`, `1日10分の習慣を作りたい`],
+        tags: [`テスト勉強`, `自分磨き`, `部活・継続`]
+      }
+    ];
+
+    // App State (persisted via window.notebookAppApi)
+    let appState = {
+      activeCategory: 'all',
+      searchQuery: '',
+      activeTag: '',
+      onlyBookmarked: false,
+      currentChapterId: 1,
+      isHorizontal: false,
+      readIds: [],
+      bookmarkedIds: [],
+      selfChecks: {},
+      memos: {}
+    };
+
+    let saveTimer = null;
+
+    function getFilteredChapters() {
+      const q = appState.searchQuery.trim().toLowerCase();
+      return CHAPTERS.filter(function(item) {
+        if (appState.activeCategory !== 'all' && item.category !== appState.activeCategory) {
+          return false;
+        }
+        if (appState.onlyBookmarked && appState.bookmarkedIds.indexOf(item.id) === -1) {
+          return false;
+        }
+        if (appState.activeTag && item.tags.indexOf(appState.activeTag) === -1) {
+          return false;
+        }
+        if (q) {
+          const catInfo = CATEGORIES[item.category];
+          const haystack = [
+            item.numStr,
+            item.chapter,
+            item.title,
+            catInfo ? catInfo.label : '',
+            item.genbun,
+            item.translation,
+            item.connection,
+            item.questions.join(' '),
+            item.tags.join(' ')
+          ].join(' ').toLowerCase();
+          if (haystack.indexOf(q) === -1) {
+            return false;
+          }
+        }
+        return true;
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore persistence errors silently in offline preview
+      }
+    }
+
+    function schedulePersist() {
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(function() {
+        persistState();
+      }, 300);
+    }
+
+    function renderCategoryBar() {
+      const container = document.getElementById('category-bar');
+      if (!container) return;
+
+      const counts = { all: CHAPTERS.length };
+      CHAPTERS.forEach(function(ch) {
+        counts[ch.category] = (counts[ch.category] || 0) + 1;
+      });
+
+      const order = ['all', 'love', 'friends', 'study', 'integrity', 'self', 'challenge'];
+      container.innerHTML = order.map(function(key) {
+        const cat = CATEGORIES[key];
+        const isActive = appState.activeCategory === key;
+        return `<button type="button" class="cat-btn cat-${key} ${isActive ? 'active' : ''}" onclick="setCategory('${key}')" aria-pressed="${isActive}">` +
+               `<span aria-hidden="true">${cat.icon}</span>` +
+               `<span>${cat.label}</span>` +
+               `<span class="cat-count">(${counts[key] || 0})</span>` +
+               `</button>`;
+      }).join('');
+    }
+
+    function updateWorryChips() {
+      const chips = document.querySelectorAll('.worry-chip');
+      chips.forEach(function(chip) {
+        const tag = chip.getAttribute('data-tag');
+        const active = appState.activeTag === tag;
+        chip.classList.toggle('active', active);
+        chip.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+
+    function updateStats() {
+      const readEl = document.getElementById('stat-read-count');
+      const memoEl = document.getElementById('stat-memo-count');
+      if (readEl) readEl.textContent = String(appState.readIds.length);
+      const memoCount = Object.keys(appState.memos).filter(function(k) {
+        return appState.memos[k] && appState.memos[k].trim().length > 0;
+      }).length;
+      if (memoEl) memoEl.textContent = String(memoCount);
+    }
+
+    function renderAll() {
+      renderCategoryBar();
+      updateWorryChips();
+      updateStats();
+
+      const bookmarkBtn = document.getElementById('toggle-bookmark-filter');
+      if (bookmarkBtn) {
+        bookmarkBtn.classList.toggle('btn-active', appState.onlyBookmarked);
+        bookmarkBtn.setAttribute('aria-pressed', appState.onlyBookmarked ? 'true' : 'false');
+      }
+
+      const modeLabel = document.getElementById('writing-mode-label');
+      const modeBtn = document.getElementById('toggle-writing-mode');
+      if (modeLabel) {
+        modeLabel.textContent = appState.isHorizontal ? '縦書きに戻す' : '横書きに切替';
+      }
+      if (modeBtn) {
+        modeBtn.setAttribute('aria-pressed', appState.isHorizontal ? 'true' : 'false');
+      }
+
+      const filtered = getFilteredChapters();
+      const indexCountEl = document.getElementById('index-count');
+      if (indexCountEl) indexCountEl.textContent = String(filtered.length);
+
+      let currentIndex = filtered.findIndex(function(item) {
+        return item.id === appState.currentChapterId;
+      });
+      if (currentIndex === -1 && filtered.length > 0) {
+        currentIndex = 0;
+        appState.currentChapterId = filtered[0].id;
+      }
+
+      const prevBtn = document.getElementById('btn-prev');
+      const nextBtn = document.getElementById('btn-next');
+      if (prevBtn) prevBtn.disabled = filtered.length <= 1 || currentIndex <= 0;
+      if (nextBtn) nextBtn.disabled = filtered.length <= 1 || currentIndex >= filtered.length - 1;
+
+      const progressLabel = document.getElementById('progress-label');
+      const filterSummary = document.getElementById('filter-summary');
+      const progressFill = document.getElementById('progress-fill');
+      const progressAria = document.getElementById('progress-bar-aria');
+
+      if (filtered.length === 0) {
+        if (progressLabel) progressLabel.textContent = `表示中：0 / 0`;
+        if (progressFill) progressFill.style.width = `0%`;
+        if (progressAria) progressAria.setAttribute('aria-valuenow', '0');
+      } else {
+        const pct = Math.round(((currentIndex + 1) / filtered.length) * 100);
+        if (progressLabel) progressLabel.textContent = `表示中：${currentIndex + 1} / ${filtered.length}`;
+        if (progressFill) progressFill.style.width = `${pct}%`;
+        if (progressAria) progressAria.setAttribute('aria-valuenow', String(pct));
+      }
+
+      if (filterSummary) {
+        const parts = [];
+        if (appState.activeCategory !== 'all') {
+          parts.push(CATEGORIES[appState.activeCategory].label);
+        }
+        if (appState.activeTag) {
+          parts.push(`#${appState.activeTag}`);
+        }
+        if (appState.onlyBookmarked) {
+          parts.push(`気になる印`);
+        }
+        if (appState.searchQuery.trim()) {
+          parts.push(`「${appState.searchQuery.trim()}」`);
+        }
+        filterSummary.textContent = parts.length > 0 ? `絞込：${parts.join(' × ')}` : `全40章句`;
+      }
+
+      renderMainCard(filtered, currentIndex);
+      renderIndexGrid(filtered);
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderMainCard(filtered, currentIndex) {
+      const emptyEl = document.getElementById('empty-state');
+      const cardEl = document.getElementById('study-card');
+      const topSlot = document.getElementById('card-top-slot');
+      const sheetSlot = document.getElementById('vertical-sheet-slot');
+      const bottomLeftSlot = document.getElementById('card-bottom-left-slot');
+      const memoInput = document.getElementById('memo-input');
+      const memoStatus = document.getElementById('memo-status');
+
+      if (!emptyEl || !cardEl || !topSlot || !sheetSlot || !bottomLeftSlot) return;
+
+      if (filtered.length === 0 || currentIndex === -1) {
+        emptyEl.hidden = false;
+        cardEl.hidden = true;
+        return;
+      }
+
+      emptyEl.hidden = true;
+      cardEl.hidden = false;
+
+      const item = filtered[currentIndex];
+      const cat = CATEGORIES[item.category];
+      const isRead = appState.readIds.indexOf(item.id) !== -1;
+      const isBookmarked = appState.bookmarkedIds.indexOf(item.id) !== -1;
+      const selectedCheck = appState.selfChecks[item.id] || '';
+      const memoText = appState.memos[item.id] || '';
+
+      cardEl.setAttribute('data-cat', item.category);
+      sheetSlot.className = appState.isHorizontal ? 'vertical-sheet is-horizontal' : 'vertical-sheet';
+
+      const tagsHtml = item.tags.map(function(tag) {
+        return `<button type="button" class="tag-link-btn" onclick="toggleTagFilter('${escapeHtml(tag)}')">#${escapeHtml(tag)}</button>`;
+      }).join('');
+
+      const selfCheckHtml = item.selfCheck.map(function(opt) {
+        const isSel = selectedCheck === opt;
+        return `<button type="button" class="check-pill ${isSel ? 'selected' : ''}" onclick="selectSelfCheck(${item.id}, '${escapeHtml(opt)}')" aria-pressed="${isSel}">${escapeHtml(opt)}</button>`;
+      }).join('');
+
+      const questionsHtml = item.questions.map(function(q) {
+        return `<li>・${escapeHtml(q)}</li>`;
+      }).join('');
+
+      topSlot.innerHTML = `
+        <div class="card-meta-block">
+          <div class="card-meta-badges">
+            <span class="chapter-num-badge">第${item.numStr}章</span>
+            <span class="chapter-source-label">${escapeHtml(item.chapter)}</span>
+            <span class="category-badge badge-${item.category}">
+              <span aria-hidden="true">${cat.icon}</span>
+              <span>${escapeHtml(cat.label)}</span>
+            </span>
+            ${item.isNew ? `<span class="new-chapter-badge">NEW 恋愛・人間関係差し替え</span>` : ''}
+          </div>
+          <h2 class="card-title">${escapeHtml(item.title)}</h2>
+        </div>
+
+        <div class="card-top-right">
+          <div class="reading-guide">
+            <i data-lucide="arrow-left" aria-hidden="true"></i>
+            <span>${appState.isHorizontal ? '上から下へ横書き表示中' : '右上から左へ縦に読み進めます（原文 → 書き下し文 → 現代語訳 → ☆つながり）'}</span>
+          </div>
+          <div class="card-top-actions">
+            <button type="button" class="btn ${isBookmarked ? 'btn-active' : ''}" onclick="toggleBookmark(${item.id})" aria-pressed="${isBookmarked}">
+              <i data-lucide="bookmark" aria-hidden="true"></i>
+              <span>${isBookmarked ? '気になる印あり' : '気になる印をつける'}</span>
+            </button>
+            <button type="button" class="btn ${isRead ? 'btn-active' : ''}" onclick="toggleRead(${item.id})" aria-pressed="${isRead}">
+              <i data-lucide="check-circle" aria-hidden="true"></i>
+              <span>${isRead ? '読了・考えた！' : '読んだ印をつける'}</span>
+            </button>
+          </div>
+        </div>
+      `;
+
+      sheetSlot.innerHTML = `
+        <section class="sheet-col col-connection" aria-label="現代とのつながり・自問自答の問いかけ">
+          <div class="sheet-col-header">
+            <span>☆ 現代とのつながり・問いかけ</span>
+            <span class="col-order">④ 左</span>
+          </div>
+          <div class="sheet-col-body">
+            <div class="star-section-heading">☆ 現代とのつながり</div>
+            <div>${escapeHtml(item.connection)}</div>
+            <div class="star-section-heading">自問自答してみよう</div>
+            <ul class="star-questions-list">${questionsHtml}</ul>
+          </div>
+        </section>
+
+        <section class="sheet-col col-yaku" aria-label="現代語訳">
+          <div class="sheet-col-header">
+            <span>・現代語訳</span>
+            <span class="col-order">③ 中央左</span>
+          </div>
+          <div class="sheet-col-body">
+            <div>${escapeHtml(item.translation)}</div>
+          </div>
+        </section>
+
+        <section class="sheet-col col-kakikudashi" aria-label="書き下し文">
+          <div class="sheet-col-header">
+            <span>・書き下し文</span>
+            <span class="col-order">② 中央右</span>
+          </div>
+          <div class="sheet-col-body">
+            <div>${item.kakikudashi}</div>
+          </div>
+        </section>
+
+        <section class="sheet-col col-genbun" aria-label="論語の原文">
+          <div class="sheet-col-header">
+            <span>・論語の原文</span>
+            <span class="col-order">① 右</span>
+          </div>
+          <div class="sheet-col-body">
+            <div>${escapeHtml(item.genbun)}</div>
+          </div>
+        </section>
+      `;
+
+      bottomLeftSlot.innerHTML = `
+        <div class="tags-box">
+          <span class="section-mini-label">関連する悩みタグ（クリックで同じ悩みの章句を探す）</span>
+          <div class="card-tags-list">${tagsHtml}</div>
+        </div>
+
+        <div class="self-check-box">
+          <span class="section-mini-label">今の自分の状態セルフチェック</span>
+          <div class="self-check-options">${selfCheckHtml}</div>
+        </div>
+      `;
+
+      if (memoInput && document.activeElement !== memoInput) {
+        memoInput.value = memoText;
+      }
+      if (memoStatus) {
+        memoStatus.textContent = memoText.trim() ? '保存済み' : '未入力（入力すると自動保存）';
+      }
+    }
+
+    function renderIndexGrid(filtered) {
+      const grid = document.getElementById('index-grid');
+      if (!grid) return;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(function(item) {
+        const cat = CATEGORIES[item.category];
+        const isCurrent = item.id === appState.currentChapterId;
+        const isRead = appState.readIds.indexOf(item.id) !== -1;
+        const isBookmarked = appState.bookmarkedIds.indexOf(item.id) !== -1;
+        const hasMemo = appState.memos[item.id] && appState.memos[item.id].trim().length > 0;
+
+        return `
+          <button type="button" class="index-item ${isCurrent ? 'current' : ''}" onclick="selectChapter(${item.id})">
+            <div class="index-item-top">
+              <span>${item.numStr}・${escapeHtml(item.chapter)}</span>
+              <span>${cat.icon} ${item.isNew ? 'NEW' : ''}</span>
+            </div>
+            <div class="index-item-title">${escapeHtml(item.title)}</div>
+            <div class="index-item-badges">
+              ${isRead ? '<span>✓ 読了</span>' : ''}
+              ${isBookmarked ? '<span>★ 気になる</span>' : ''}
+              ${hasMemo ? '<span>✎ メモあり</span>' : ''}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // Event Handlers (hoisted function declarations)
+    function setCategory(key) {
+      appState.activeCategory = key;
+      renderAll();
+      schedulePersist();
+    }
+
+    function handleSearchInput(val) {
+      appState.searchQuery = val;
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (clearBtn) {
+        clearBtn.hidden = val.trim().length === 0;
+      }
+      renderAll();
+      schedulePersist();
+    }
+
+    function clearSearch() {
+      appState.searchQuery = '';
+      const input = document.getElementById('search-input');
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (input) input.value = '';
+      if (clearBtn) clearBtn.hidden = true;
+      renderAll();
+      schedulePersist();
+    }
+
+    function toggleTagFilter(tag) {
+      if (appState.activeTag === tag) {
+        appState.activeTag = '';
+      } else {
+        appState.activeTag = tag;
+      }
+      renderAll();
+      schedulePersist();
+    }
+
+    function toggleBookmarkFilter() {
+      appState.onlyBookmarked = !appState.onlyBookmarked;
+      renderAll();
+      schedulePersist();
+    }
+
+    function toggleWritingMode() {
+      appState.isHorizontal = !appState.isHorizontal;
+      renderAll();
+      schedulePersist();
+    }
+
+    function clearAllFilters() {
+      appState.activeCategory = 'all';
+      appState.searchQuery = '';
+      appState.activeTag = '';
+      appState.onlyBookmarked = false;
+      const input = document.getElementById('search-input');
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (input) input.value = '';
+      if (clearBtn) clearBtn.hidden = true;
+      renderAll();
+      schedulePersist();
+    }
+
+    function prevSlide() {
+      const filtered = getFilteredChapters();
+      const idx = filtered.findIndex(function(item) { return item.id === appState.currentChapterId; });
+      if (idx > 0) {
+        appState.currentChapterId = filtered[idx - 1].id;
+        renderAll();
+        schedulePersist();
+      }
+    }
+
+    function nextSlide() {
+      const filtered = getFilteredChapters();
+      const idx = filtered.findIndex(function(item) { return item.id === appState.currentChapterId; });
+      if (idx !== -1 && idx < filtered.length - 1) {
+        appState.currentChapterId = filtered[idx + 1].id;
+        renderAll();
+        schedulePersist();
+      }
+    }
+
+    function jumpRandomSlide() {
+      const filtered = getFilteredChapters();
+      if (filtered.length === 0) return;
+      if (filtered.length === 1) {
+        selectChapter(filtered[0].id);
+        return;
+      }
+      let nextItem = filtered[Math.floor(Math.random() * filtered.length)];
+      if (nextItem.id === appState.currentChapterId) {
+        const idx = filtered.findIndex(function(c) { return c.id === nextItem.id; });
+        nextItem = filtered[(idx + 1) % filtered.length];
+      }
+      selectChapter(nextItem.id);
+    }
+
+    function selectChapter(id) {
+      appState.currentChapterId = id;
+      renderAll();
+      schedulePersist();
+      const cardEl = document.getElementById('card-container');
+      if (cardEl && typeof cardEl.scrollIntoView === 'function') {
+        cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function toggleBookmark(id) {
+      const idx = appState.bookmarkedIds.indexOf(id);
+      if (idx === -1) {
+        appState.bookmarkedIds.push(id);
+      } else {
+        appState.bookmarkedIds.splice(idx, 1);
+      }
+      renderAll();
+      schedulePersist();
+    }
+
+    function toggleRead(id) {
+      const idx = appState.readIds.indexOf(id);
+      if (idx === -1) {
+        appState.readIds.push(id);
+      } else {
+        appState.readIds.splice(idx, 1);
+      }
+      renderAll();
+      schedulePersist();
+    }
+
+    function selectSelfCheck(id, option) {
+      if (appState.selfChecks[id] === option) {
+        delete appState.selfChecks[id];
+      } else {
+        appState.selfChecks[id] = option;
+      }
+      if (appState.readIds.indexOf(id) === -1) {
+        appState.readIds.push(id);
+      }
+      renderAll();
+      schedulePersist();
+    }
+
+    function handleCurrentMemoInput(value) {
+      handleMemoInput(appState.currentChapterId, value);
+    }
+
+    function handleMemoInput(id, value) {
+      appState.memos[id] = value;
+      const statusEl = document.getElementById('memo-status');
+      if (statusEl) {
+        statusEl.textContent = value.trim() ? '保存済み' : '未入力（入力すると自動保存）';
+      }
+      updateStats();
+      renderIndexGrid(getFilteredChapters());
+      schedulePersist();
+    }
+
+    function appendMemoStarter(text) {
+      const textarea = document.getElementById('memo-input');
+      if (!textarea) return;
+      const cur = textarea.value;
+      const nextVal = cur ? (cur.endsWith('\n') ? cur + text : cur + '\n' + text) : text;
+      textarea.value = nextVal;
+      textarea.focus();
+      handleMemoInput(appState.currentChapterId, nextVal);
+    }
+
+    function resetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.innerHTML = '<span>もう一度押すと全記録を消去します</span>';
+        setTimeout(function() {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.innerHTML = '<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>学習記録をリセット</span>';
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+              window.lucide.createIcons();
+            }
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.innerHTML = '<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>学習記録をリセット</span>';
+      appState.readIds = [];
+      appState.bookmarkedIds = [];
+      appState.selfChecks = {};
+      appState.memos = {};
+      renderAll();
+      persistState();
+    }
+
+    function exportMemos() {
+      const lines = ['中学2年生向け『論語』40選 — 自分の問い・気づきメモ', '========================================', ''];
+      CHAPTERS.forEach(function(item) {
+        const memo = appState.memos[item.id] ? appState.memos[item.id].trim() : '';
+        const check = appState.selfChecks[item.id] || '';
+        const isRead = appState.readIds.indexOf(item.id) !== -1;
+        if (memo || check || isRead) {
+          const cat = CATEGORIES[item.category];
+          lines.push(`【第${item.numStr}章】${item.chapter}「${item.title}」（${cat.label}）`);
+          lines.push(`原文：${item.genbun}`);
+          if (check) lines.push(`セルフチェック：${check}`);
+          if (memo) lines.push(`気づきメモ：${memo}`);
+          lines.push('');
+        }
+      });
+
+      if (lines.length <= 3) {
+        lines.push('まだ記録されたメモやチェックがありません。気になる章句を読んでメモを残してみましょう！');
+      }
+
+      const content = lines.join('\n');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'rongo_40_study_notes.txt'
+        });
+      }
+    }
+
+    // Keyboard navigation (skip when typing inside input or textarea)
+    document.addEventListener('keydown', function(e) {
+      const active = document.activeElement;
+      const tag = active ? active.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea') return;
+      if (e.key === 'ArrowLeft') {
+        prevSlide();
+      } else if (e.key === 'ArrowRight') {
+        nextSlide();
+      }
+    });
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = {
+              activeCategory: saved.activeCategory || 'all',
+              searchQuery: saved.searchQuery || '',
+              activeTag: saved.activeTag || '',
+              onlyBookmarked: Boolean(saved.onlyBookmarked),
+              currentChapterId: Number(saved.currentChapterId) || 1,
+              isHorizontal: Boolean(saved.isHorizontal),
+              readIds: Array.isArray(saved.readIds) ? saved.readIds : [],
+              bookmarkedIds: Array.isArray(saved.bookmarkedIds) ? saved.bookmarkedIds : [],
+              selfChecks: saved.selfChecks && typeof saved.selfChecks === 'object' ? saved.selfChecks : {},
+              memos: saved.memos && typeof saved.memos === 'object' ? saved.memos : {}
+            };
+          }
+        }
+      } catch (err) {
+        // Fallback to clean initial state
+      }
+
+      const searchEl = document.getElementById('search-input');
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (searchEl) searchEl.value = appState.searchQuery;
+      if (clearBtn) clearBtn.hidden = appState.searchQuery.trim().length === 0;
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
